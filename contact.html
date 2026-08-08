@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact Us & FAQ | ACCS Sri Lanka</title>
+  <meta name="description" content="Get in touch with Ananda College Commerce Society (ACCS). Office location, contacts, and membership FAQ.">
+  
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            maroon: { 800: '#800020', 900: '#6B001A', 950: '#4A0012' },
+            gold: { 400: '#E6C275', 500: '#C5A059', 600: '#D4AF37' }
+          }
+        }
+      }
+    }
+  </script>
+  <link href="https://cdn.jsdelivr.net/npm/remixicon@4.2.0/fonts/remixicon.css" rel="stylesheet"/>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body class="bg-[#FAFAFC] text-gray-900 min-h-screen flex flex-col relative selection:bg-amber-300 selection:text-maroon-950">
+
+  <!-- Header Navigation -->
+  <header id="main-nav" class="fixed top-0 left-0 w-full z-40 transition-all duration-300 py-5">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between">
+      <a href="index.html" class="flex items-center gap-3 group" data-tooltip-text="Ananda College Commerce Society">
+        <img src="images/ananda_crest.png" alt="Ananda Crest" class="w-12 h-12 object-contain group-hover:scale-105 transition-transform duration-300">
+        <div>
+          <span class="font-cinzel text-lg font-extrabold tracking-wider block maroon-gradient-text">ANANDA COLLEGE</span>
+          <span class="text-[11px] font-bold tracking-widest text-amber-800 uppercase block">Commerce Society</span>
+        </div>
+      </a>
+
+      <nav class="hidden md:flex items-center gap-8">
+        <a href="index.html" class="nav-link text-sm font-semibold hover:text-maroon-900 transition-colors py-1" data-tooltip-text="Home Page">Home</a>
+        <a href="about.html" class="nav-link text-sm font-semibold hover:text-maroon-900 transition-colors py-1" data-tooltip-text="Our Identity & Board">About Us</a>
+        <a href="achievements.html" class="nav-link text-sm font-semibold hover:text-maroon-900 transition-colors py-1" data-tooltip-text="Trophy Cabinet & Journal">Achievements</a>
+        <a href="events.html" class="nav-link text-sm font-semibold hover:text-maroon-900 transition-colors py-1" data-tooltip-text="COMMEX 2026 Spotlight">Events</a>
+        <a href="contact.html" class="nav-link text-sm font-semibold hover:text-maroon-900 transition-colors py-1" data-tooltip-text="Get in Touch">Contact</a>
+      </nav>
+
+      <div class="hidden md:flex items-center gap-4">
+        <a href="sponsorship.html" class="gold-glow-btn px-5 py-2.5 rounded-full text-xs font-bold uppercase tracking-wider flex items-center gap-2" data-tooltip-text="Corporate Partnerships">
+          <i class="ri-hand-coin-line"></i> Partner With Us
+        </a>
+      </div>
+
+      <button id="mobile-menu-btn" class="md:hidden text-2xl text-maroon-900 p-2 focus:outline-none" aria-label="Toggle Menu">
+        <i class="ri-menu-3-line"></i>
+      </button>
+    </div>
+
+    <div id="mobile-menu" class="hidden md:hidden flex-col bg-white/95 backdrop-blur-2xl border-b border-amber-500/30 px-6 py-6 space-y-4 shadow-xl">
+      <a href="index.html" class="nav-link text-base font-semibold text-gray-700 hover:text-maroon-900">Home</a>
+      <a href="about.html" class="nav-link text-base font-semibold text-gray-700 hover:text-maroon-900">About Us</a>
+      <a href="achievements.html" class="nav-link text-base font-semibold text-gray-700 hover:text-maroon-900">Achievements</a>
+      <a href="events.html" class="nav-link text-base font-semibold text-gray-700 hover:text-maroon-900">Events</a>
+      <a href="contact.html" class="nav-link text-base font-semibold text-maroon-900">Contact</a>
+    </div>
+  </header>
+
+  <!-- Hero Banner -->
+  <section class="relative pt-36 pb-20 overflow-hidden bg-white border-b border-gray-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center relative z-10">
+      <span class="text-amber-800 text-xs font-bold uppercase tracking-widest block mb-3"><i class="ri-customer-service-2-line"></i> Get in Touch</span>
+      <h1 class="font-cinzel text-4xl sm:text-6xl font-extrabold maroon-gradient-text mb-6">CONTACT US</h1>
+      <p class="max-w-3xl mx-auto text-base sm:text-lg text-gray-600 leading-relaxed">
+        Have questions regarding COMMEX '26, school participation, magazine article submissions, or membership? We are here to assist.
+      </p>
+    </div>
+  </section>
+
+  <!-- Contact Cards & Form Grid -->
+  <section class="py-16 relative">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+        
+        <div class="space-y-6">
+          
+          <div class="glass-card p-6 rounded-3xl bg-white border-amber-300">
+            <div class="w-12 h-12 rounded-2xl bg-maroon-900/10 border border-maroon-900/20 flex items-center justify-center text-maroon-900 text-2xl mb-4">
+              <i class="ri-map-pin-line"></i>
+            </div>
+            <h4 class="font-cinzel text-lg font-bold text-gray-900 mb-1">Campus Location</h4>
+            <p class="text-xs text-gray-600 leading-relaxed">
+              Commerce Branch, Ananda College,<br>
+              Kandy Road, Maradana, Colombo 10, Sri Lanka.
+            </p>
+          </div>
+
+          <div class="glass-card p-6 rounded-3xl bg-white border-amber-300">
+            <div class="w-12 h-12 rounded-2xl bg-maroon-900/10 border border-maroon-900/20 flex items-center justify-center text-maroon-900 text-2xl mb-4">
+              <i class="ri-phone-line"></i>
+            </div>
+            <h4 class="font-cinzel text-lg font-bold text-gray-900 mb-2">Key Telephone Contacts</h4>
+            <div class="space-y-2 text-xs text-gray-600 font-medium">
+              <p><strong class="text-maroon-900">Master-in-Charge:</strong> +94 11 269 5503</p>
+              <p><strong class="text-maroon-900">President (Sethum B.):</strong> +94 77 123 4567</p>
+              <p><strong class="text-maroon-900">Secretary (Dinuka J.):</strong> +94 76 543 2109</p>
+            </div>
+          </div>
+
+          <div class="glass-card p-6 rounded-3xl bg-white border-amber-300">
+            <div class="w-12 h-12 rounded-2xl bg-maroon-900/10 border border-maroon-900/20 flex items-center justify-center text-maroon-900 text-2xl mb-4">
+              <i class="ri-mail-line"></i>
+            </div>
+            <h4 class="font-cinzel text-lg font-bold text-gray-900 mb-2">Electronic Mail</h4>
+            <p class="text-xs text-gray-600 mb-1">Official Inquiry: <a href="mailto:info@anandacommerce.lk" class="text-maroon-900 hover:underline font-bold">info@anandacommerce.lk</a></p>
+            <p class="text-xs text-gray-600">COMMEX 2026 Team: <a href="mailto:commex@anandacommerce.lk" class="text-maroon-900 hover:underline font-bold">commex@anandacommerce.lk</a></p>
+          </div>
+
+        </div>
+
+        <div class="lg:col-span-2">
+          <div class="glass-card p-8 sm:p-10 rounded-3xl border-amber-300 bg-white shadow-xl">
+            <h3 class="font-cinzel text-2xl font-bold text-maroon-900 mb-2">SEND AN OFFICIAL MESSAGE</h3>
+            <p class="text-xs text-gray-600 mb-6">Fill out the form below to reach the ACCS executive secretariat.</p>
+
+            <form class="space-y-4">
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <label class="block text-xs font-bold text-gray-700 uppercase tracking-wider mb-1">Your Full Name</label>
+                  <input type="text" required placeholder="Enter full name" class="w-full px-4 py-3 rounded-xl bg-gray-50 border border-gray-300 text-xs text-gray-900 focus:outline-none focus:border-maroon-900">
+                </div>
+                <div>
+                  <label class="block text-xs font-bold text-gray-700 uppercase tracking-wider mb-1">Email Address</label>
+                  <input type="email" required placeholder="your.name@email.com" class="w-full px-4 py-3 rounded-xl bg-gray-50 border border-gray-300 text-xs text-gray-900 focus:outline-none focus:border-maroon-900">
+                </div>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <label class="block text-xs font-bold text-gray-700 uppercase tracking-wider mb-1">School / Organization</label>
+                  <input type="text" placeholder="e.g. Royal College / Corporate Firm" class="w-full px-4 py-3 rounded-xl bg-gray-50 border border-gray-300 text-xs text-gray-900 focus:outline-none focus:border-maroon-900">
+                </div>
+                <div>
+                  <label class="block text-xs font-bold text-gray-700 uppercase tracking-wider mb-1">Inquiry Subject</label>
+                  <select required class="w-full px-4 py-3 rounded-xl bg-gray-50 border border-gray-300 text-xs text-gray-900 focus:outline-none focus:border-maroon-900">
+                    <option value="commex">COMMEX '26 Event Participation</option>
+                    <option value="sponsorship">Corporate Sponsorship Opportunity</option>
+                    <option value="journal">Magazine Article Submission</option>
+                    <option value="general">General Information Request</option>
+                  </select>
+                </div>
+              </div>
+
+              <div>
+                <label class="block text-xs font-bold text-gray-700 uppercase tracking-wider mb-1">Detailed Message</label>
+                <textarea rows="5" required placeholder="Write your inquiry or message here..." class="w-full px-4 py-3 rounded-xl bg-gray-50 border border-gray-300 text-xs text-gray-900 focus:outline-none focus:border-maroon-900"></textarea>
+              </div>
+
+              <button type="submit" class="gold-glow-btn w-full py-4 rounded-xl text-xs font-bold uppercase tracking-wider" data-tooltip-text="Send Message Now">
+                Submit Inquiry Message
+              </button>
+            </form>
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Interactive Accordion FAQ Section -->
+  <section class="py-20 bg-white border-t border-gray-200 relative">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+      
+      <div class="text-center mb-16">
+        <span class="text-amber-800 text-xs font-bold uppercase tracking-widest block mb-2">Help Center</span>
+        <h2 class="font-cinzel text-3xl sm:text-4xl font-bold text-gray-900">FREQUENTLY ASKED QUESTIONS</h2>
+      </div>
+
+      <div class="space-y-4">
+        
+        <div class="glass-card rounded-2xl overflow-hidden bg-white border-amber-300">
+          <button class="accordion-header w-full p-6 text-left flex items-center justify-between font-cinzel font-bold text-base text-maroon-900 focus:outline-none">
+            <span>How can external schools register for COMMEX 2026?</span>
+            <i class="ri-arrow-down-s-line accordion-icon text-xl text-maroon-900 transition-transform"></i>
+          </button>
+          <div class="accordion-content px-6 pb-6 text-xs text-gray-600 leading-relaxed border-t border-gray-200 pt-4">
+            School teacher-in-charge or student team leaders can fill the registration modal on the <a href="events.html" class="text-maroon-900 font-bold underline">Events Page</a> or submit the official invitation form.
+          </div>
+        </div>
+
+        <div class="glass-card rounded-2xl overflow-hidden bg-white border-amber-300">
+          <button class="accordion-header w-full p-6 text-left flex items-center justify-between font-cinzel font-bold text-base text-maroon-900 focus:outline-none">
+            <span>Can students submit articles for the 'COMMERCE' Annual Journal?</span>
+            <i class="ri-arrow-down-s-line accordion-icon text-xl text-maroon-900 transition-transform"></i>
+          </button>
+          <div class="accordion-content px-6 pb-6 text-xs text-gray-600 leading-relaxed border-t border-gray-200 pt-4">
+            Yes! Students across Sri Lanka in Grades 10 to 13 are invited to submit research papers and opinion pieces on economics, business management, and fintech.
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <footer class="mt-auto bg-[#14080E] text-white py-8 relative z-10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center text-[11px] text-gray-400">
+      <p>© 2026 Ananda College Commerce Society (ACCS). All Rights Reserved. • Appamādo Amata Padaṃ</p>
+    </div>
+  </footer>
+
+  <script src="js/interactive_fx.js"></script>
+  <script src="js/sound_fx.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

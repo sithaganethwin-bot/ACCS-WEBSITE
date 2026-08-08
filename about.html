@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>About Us | Ananda College Commerce Society</title>
+  <meta name="description" content="Discover the history, vision, and executive board of the Ananda College Commerce Society (ACCS).">
+  
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            maroon: { 800: '#800020', 900: '#6B001A', 950: '#4A0012' },
+            gold: { 400: '#E6C275', 500: '#C5A059', 600: '#D4AF37' }
+          }
+        }
+      }
+    }
+  </script>
+  <link href="https://cdn.jsdelivr.net/npm/remixicon@4.2.0/fonts/remixicon.css" rel="stylesheet"/>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body class="bg-[#FAFAFC] text-gray-900 min-h-screen flex flex-col relative selection:bg-amber-300 selection:text-maroon-950">
+
+  <!-- Header Navigation -->
+  <header id="main-nav" class="fixed top-0 left-0 w-full z-40 transition-all duration-300 py-5">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between">
+      <a href="index.html" class="flex items-center gap-3 group" data-tooltip-text="Ananda College Commerce Society">
+        <img src="images/ananda_crest.png" alt="Ananda Crest" class="w-12 h-12 object-contain group-hover:scale-105 transition-transform duration-300">
+        <div>
+          <span class="font-cinzel text-lg font-extrabold tracking-wider block maroon-gradient-text">ANANDA COLLEGE</span>
+          <span class="text-[11px] font-bold tracking-widest text-amber-800 uppercase block">Commerce Society</span>
+        </div>
+      </a>
+
+      <nav class="hidden md:flex items-center gap-8">
+        <a href="index.html" class="nav-link text-sm font-semibold hover:text-maroon-900 transition-colors py-1" data-tooltip-text="Home Page">Home</a>
+        <a href="about.html" class="nav-link text-sm font-semibold hover:text-maroon-900 transition-colors py-1" data-tooltip-text="Our Identity & Board">About Us</a>
+        <a href="achievements.html" class="nav-link text-sm font-semibold hover:text-maroon-900 transition-colors py-1" data-tooltip-text="Trophy Cabinet & Journal">Achievements</a>
+        <a href="events.html" class="nav-link text-sm font-semibold hover:text-maroon-900 transition-colors py-1" data-tooltip-text="COMMEX 2026 Spotlight">Events</a>
+        <a href="contact.html" class="nav-link text-sm font-semibold hover:text-maroon-900 transition-colors py-1" data-tooltip-text="Get in Touch">Contact</a>
+      </nav>
+
+      <div class="hidden md:flex items-center gap-4">
+        <a href="sponsorship.html" class="gold-glow-btn px-5 py-2.5 rounded-full text-xs font-bold uppercase tracking-wider flex items-center gap-2" data-tooltip-text="Corporate Partnerships">
+          <i class="ri-hand-coin-line"></i> Partner With Us
+        </a>
+      </div>
+
+      <button id="mobile-menu-btn" class="md:hidden text-2xl text-maroon-900 p-2 focus:outline-none" aria-label="Toggle Menu">
+        <i class="ri-menu-3-line"></i>
+      </button>
+    </div>
+
+    <div id="mobile-menu" class="hidden md:hidden flex-col bg-white/95 backdrop-blur-2xl border-b border-amber-500/30 px-6 py-6 space-y-4 shadow-xl">
+      <a href="index.html" class="nav-link text-base font-semibold text-gray-700 hover:text-maroon-900">Home</a>
+      <a href="about.html" class="nav-link text-base font-semibold text-maroon-900">About Us</a>
+      <a href="achievements.html" class="nav-link text-base font-semibold text-gray-700 hover:text-maroon-900">Achievements</a>
+      <a href="events.html" class="nav-link text-base font-semibold text-gray-700 hover:text-maroon-900">Events</a>
+      <a href="contact.html" class="nav-link text-base font-semibold text-gray-700 hover:text-maroon-900">Contact</a>
+    </div>
+  </header>
+
+  <!-- About Hero Section -->
+  <section class="relative pt-36 pb-20 overflow-hidden bg-white border-b border-gray-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center relative z-10">
+      <span class="text-amber-800 text-xs font-bold uppercase tracking-widest block mb-3">Our Identity & Heritage</span>
+      <h1 class="font-cinzel text-4xl sm:text-6xl font-extrabold maroon-gradient-text mb-6">ABOUT ACCS</h1>
+      <p class="max-w-3xl mx-auto text-base sm:text-lg text-gray-600 leading-relaxed">
+        Founded with the noble ambition of cultivating intellectual rigor, financial literacy, and corporate leadership among Anandians, ACCS stands as the premier student commerce organization in Sri Lanka.
+      </p>
+    </div>
+  </section>
+
+  <!-- Vision & Mission Grid -->
+  <section class="py-20 relative">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+        
+        <div class="glass-card p-8 sm:p-10 rounded-3xl border-amber-300 relative bg-white">
+          <div class="w-14 h-14 rounded-2xl bg-maroon-900/10 border border-maroon-900/20 flex items-center justify-center text-maroon-900 text-3xl mb-6">
+            <i class="ri-eye-line"></i>
+          </div>
+          <h3 class="font-cinzel text-2xl font-bold text-maroon-900 mb-4">Our Vision</h3>
+          <p class="text-sm text-gray-600 leading-relaxed">
+            To be the paramount catalyst in Sri Lanka for nurturing innovative, ethically grounded, and globally competitive business leaders who redefine the economic future of the nation.
+          </p>
+        </div>
+
+        <div class="glass-card p-8 sm:p-10 rounded-3xl border-amber-300 relative bg-white">
+          <div class="w-14 h-14 rounded-2xl bg-maroon-900/10 border border-maroon-900/20 flex items-center justify-center text-maroon-900 text-3xl mb-6">
+            <i class="ri-compass-3-line"></i>
+          </div>
+          <h3 class="font-cinzel text-2xl font-bold text-maroon-900 mb-4">Our Mission</h3>
+          <p class="text-sm text-gray-600 leading-relaxed">
+            To empower students through academic enrichment, national quiz competitions, entrepreneurship incubators, industry mentorship, and annual publications that bridge theoretical commerce with real-world practice.
+          </p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Historical Timeline Section -->
+  <section class="py-20 bg-white border-y border-gray-200 relative">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      
+      <div class="text-center max-w-2xl mx-auto mb-16">
+        <span class="text-amber-800 text-xs font-bold uppercase tracking-widest block mb-2">Milestones</span>
+        <h2 class="font-cinzel text-3xl sm:text-4xl font-bold text-gray-900">OUR JOURNEY THROUGH TIME</h2>
+      </div>
+
+      <div class="relative border-l-2 border-amber-500/30 ml-4 sm:ml-32 space-y-12">
+        
+        <div class="relative pl-8 sm:pl-12">
+          <div class="absolute -left-[17px] top-1.5 w-8 h-8 rounded-full bg-maroon-900 text-amber-300 flex items-center justify-center text-xs font-bold font-outfit shadow-md">
+            1990
+          </div>
+          <div class="glass-card p-6 rounded-2xl bg-white">
+            <span class="text-amber-800 font-bold text-xs uppercase block mb-1">Establishment</span>
+            <h4 class="font-cinzel text-xl font-bold text-gray-900 mb-2">Inception of Ananda College Commerce Society</h4>
+            <p class="text-xs sm:text-sm text-gray-600 leading-relaxed">
+              Formed under the patronage of the Commerce Department to represent student interests, organize academic lectures, and promote commerce stream excellence.
+            </p>
+          </div>
+        </div>
+
+        <div class="relative pl-8 sm:pl-12">
+          <div class="absolute -left-[17px] top-1.5 w-8 h-8 rounded-full bg-maroon-900 text-amber-300 flex items-center justify-center text-xs font-bold font-outfit shadow-md">
+            2005
+          </div>
+          <div class="glass-card p-6 rounded-2xl bg-white">
+            <span class="text-amber-800 font-bold text-xs uppercase block mb-1">Publication</span>
+            <h4 class="font-cinzel text-xl font-bold text-gray-900 mb-2">Launch of 'COMMERCE' Annual Journal</h4>
+            <p class="text-xs sm:text-sm text-gray-600 leading-relaxed">
+              Inauguration of the annual flagship magazine, establishing a platform for student economic research papers and industry interviews.
+            </p>
+          </div>
+        </div>
+
+        <div class="relative pl-8 sm:pl-12">
+          <div class="absolute -left-[17px] top-1.5 w-8 h-8 rounded-full bg-maroon-900 text-amber-300 flex items-center justify-center text-xs font-bold font-outfit shadow-md">
+            2015
+          </div>
+          <div class="glass-card p-6 rounded-2xl bg-white">
+            <span class="text-amber-800 font-bold text-xs uppercase block mb-1">National Event</span>
+            <h4 class="font-cinzel text-xl font-bold text-gray-900 mb-2">First COMMEX Commerce Day & All-Island Quiz</h4>
+            <p class="text-xs sm:text-sm text-gray-600 leading-relaxed">
+              Expanded to host over 40 top schools in Sri Lanka in a high-stakes commerce quiz and business case competition.
+            </p>
+          </div>
+        </div>
+
+        <div class="relative pl-8 sm:pl-12">
+          <div class="absolute -left-[17px] top-1.5 w-8 h-8 rounded-full bg-maroon-900 text-amber-300 flex items-center justify-center text-xs font-bold font-outfit shadow-md">
+            2026
+          </div>
+          <div class="glass-card p-6 rounded-2xl border-maroon-900/40 bg-white">
+            <span class="text-maroon-900 font-bold text-xs uppercase block mb-1">NextGen Expansion</span>
+            <h4 class="font-cinzel text-xl font-bold text-gray-900 mb-2">COMMEX '26 Business Pitch & Venture Incubator</h4>
+            <p class="text-xs sm:text-sm text-gray-600 leading-relaxed">
+              Introducing Sri Lanka’s first school-level startup seed fund and fintech workshop series at Nelum Pokuna Theatre.
+            </p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Dynamic Executive Committee Showcase (Managed via Admin CMS) -->
+  <section class="py-24 relative">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      
+      <div class="text-center max-w-2xl mx-auto mb-16">
+        <span class="text-amber-800 text-xs font-bold uppercase tracking-widest block mb-2">Executive Board</span>
+        <h2 class="font-cinzel text-3xl sm:text-5xl font-bold text-gray-900">THE EXECUTIVE COMMITTEE</h2>
+        <p class="text-gray-600 text-xs sm:text-sm mt-2">Dedicated student leaders steering the society towards new horizons.</p>
+      </div>
+
+      <div id="dynamic-board-container" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+        <!-- Rendered via main.js from localStorage -->
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer Component -->
+  <footer class="mt-auto bg-[#14080E] text-white py-8 relative z-10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center text-[11px] text-gray-400">
+      <p>© 2026 Ananda College Commerce Society (ACCS). All Rights Reserved. • Appamādo Amata Padaṃ</p>
+    </div>
+  </footer>
+
+  <script src="js/interactive_fx.js"></script>
+  <script src="js/sound_fx.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

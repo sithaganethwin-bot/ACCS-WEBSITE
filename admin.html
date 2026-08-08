@@ -1,0 +1,742 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Secretariat CMS Portal | ACCS Sri Lanka</title>
+  <meta name="robots" content="noindex, nofollow">
+  
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            maroon: { 800: '#800020', 900: '#6B001A', 950: '#4A0012' },
+            gold: { 400: '#E6C275', 500: '#C5A059', 600: '#D4AF37' }
+          }
+        }
+      }
+    }
+  </script>
+  <link href="https://cdn.jsdelivr.net/npm/remixicon@4.2.0/fonts/remixicon.css" rel="stylesheet"/>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body class="bg-[#F8F9FC] text-gray-900 min-h-screen flex flex-col selection:bg-amber-400 selection:text-maroon-950">
+
+  <!-- Admin Header Bar -->
+  <header class="bg-white border-b border-gray-200 sticky top-0 z-30 shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex items-center justify-between">
+      
+      <div class="flex items-center gap-4">
+        <a href="index.html" class="flex items-center gap-3">
+          <img src="images/ananda_crest.png" alt="Ananda Crest" class="w-10 h-10 object-contain">
+          <div>
+            <span class="font-cinzel text-base font-extrabold text-maroon-900 block leading-tight">ANANDA COLLEGE</span>
+            <span class="text-[11px] text-amber-700 font-bold uppercase tracking-wider block">Secretariat CMS Admin</span>
+          </div>
+        </a>
+      </div>
+
+      <div class="flex items-center gap-4">
+        <a href="qr_desk.html" class="gold-glow-btn px-4 py-2 rounded-xl text-xs font-bold uppercase flex items-center gap-1.5">
+          <i class="ri-qr-scan-2-line"></i> QR Gate Desk Page
+        </a>
+        <a href="index.html" class="text-xs font-bold text-gray-600 hover:text-maroon-900 flex items-center gap-2 px-3.5 py-2 rounded-xl bg-gray-100 hover:bg-gray-200 transition-colors">
+          <i class="ri-external-link-line"></i> View Main Site
+        </a>
+        <div class="flex items-center gap-2 pl-4 border-l border-gray-200">
+          <img src="images/ananda_crest.png" alt="Admin" class="w-8 h-8 rounded-full border border-amber-500">
+          <div class="hidden sm:block text-left">
+            <span class="text-xs font-bold text-gray-900 block leading-tight">ACCS Secretariat</span>
+            <span class="text-[10px] text-emerald-600 font-semibold block">● Online Administrator</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </header>
+
+  <!-- Admin Main Content Area -->
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 flex-1 w-full">
+    
+    <!-- Top Stats Counter Cards -->
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
+      
+      <div class="bg-white p-6 rounded-2xl border border-gray-200 shadow-sm flex items-center justify-between">
+        <div>
+          <span class="text-xs font-bold text-gray-500 uppercase tracking-wider block">Registered Teams</span>
+          <span id="stat-reg-count" class="font-outfit text-3xl font-extrabold text-maroon-900 mt-1 block">54</span>
+        </div>
+        <div class="w-12 h-12 rounded-xl bg-maroon-900/10 text-maroon-900 flex items-center justify-center text-2xl">
+          <i class="ri-user-follow-line"></i>
+        </div>
+      </div>
+
+      <div class="bg-white p-6 rounded-2xl border border-gray-200 shadow-sm flex items-center justify-between">
+        <div>
+          <span class="text-xs font-bold text-gray-500 uppercase tracking-wider block">Published Events</span>
+          <span id="stat-event-count" class="font-outfit text-3xl font-extrabold text-maroon-900 mt-1 block">3</span>
+        </div>
+        <div class="w-12 h-12 rounded-xl bg-amber-500/10 text-amber-700 flex items-center justify-center text-2xl">
+          <i class="ri-calendar-event-line"></i>
+        </div>
+      </div>
+
+      <div class="bg-white p-6 rounded-2xl border border-gray-200 shadow-sm flex items-center justify-between">
+        <div>
+          <span class="text-xs font-bold text-gray-500 uppercase tracking-wider block">Sponsorship Leads</span>
+          <span class="font-outfit text-3xl font-extrabold text-maroon-900 mt-1 block">12</span>
+        </div>
+        <div class="w-12 h-12 rounded-xl bg-emerald-500/10 text-emerald-700 flex items-center justify-center text-2xl">
+          <i class="ri-hand-coin-line"></i>
+        </div>
+      </div>
+
+      <div class="bg-white p-6 rounded-2xl border border-gray-200 shadow-sm flex items-center justify-between">
+        <div>
+          <span class="text-xs font-bold text-gray-500 uppercase tracking-wider block">Journal Downloads</span>
+          <span class="font-outfit text-3xl font-extrabold text-maroon-900 mt-1 block">1,240</span>
+        </div>
+        <div class="w-12 h-12 rounded-xl bg-blue-500/10 text-blue-700 flex items-center justify-center text-2xl">
+          <i class="ri-download-cloud-line"></i>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Admin Navigation Tabs Bar -->
+    <div class="bg-white p-2 rounded-2xl border border-gray-200 shadow-sm mb-8 flex flex-wrap gap-2">
+      <button data-admin-tab="qr-scanner-tab" class="px-5 py-3 rounded-xl text-xs font-bold uppercase transition-all bg-maroon-900 text-white">
+        <i class="ri-qr-scan-2-line"></i> QR Check-In & Delegate Portal
+      </button>
+      <button data-admin-tab="achievements-cms-tab" class="px-5 py-3 rounded-xl text-xs font-bold uppercase transition-all bg-white text-gray-600 hover:bg-gray-100">
+        <i class="ri-trophy-line"></i> Achievements CMS
+      </button>
+      <button data-admin-tab="countdown-cms-tab" class="px-5 py-3 rounded-xl text-xs font-bold uppercase transition-all bg-white text-gray-600 hover:bg-gray-100">
+        <i class="ri-timer-flash-line"></i> Live Countdown Banner CMS
+      </button>
+      <button data-admin-tab="events-tab" class="px-5 py-3 rounded-xl text-xs font-bold uppercase transition-all bg-white text-gray-600 hover:bg-gray-100">
+        <i class="ri-calendar-todo-line"></i> Events Manager
+      </button>
+      <button data-admin-tab="registrations-tab" class="px-5 py-3 rounded-xl text-xs font-bold uppercase transition-all bg-white text-gray-600 hover:bg-gray-100">
+        <i class="ri-team-line"></i> Event Team Registrations
+      </button>
+      <button data-admin-tab="stats-cms-tab" class="px-5 py-3 rounded-xl text-xs font-bold uppercase transition-all bg-white text-gray-600 hover:bg-gray-100">
+        <i class="ri-bar-chart-box-line"></i> Home Stats CMS
+      </button>
+      <button data-admin-tab="sound-cms-tab" class="px-5 py-3 rounded-xl text-xs font-bold uppercase transition-all bg-white text-gray-600 hover:bg-gray-100">
+        <i class="ri-volume-up-line"></i> Sound FX CMS
+      </button>
+      <button data-admin-tab="board-cms-tab" class="px-5 py-3 rounded-xl text-xs font-bold uppercase transition-all bg-white text-gray-600 hover:bg-gray-100">
+        <i class="ri-user-star-line"></i> Board Members CMS
+      </button>
+    </div>
+
+    <!-- TAB 1: QR Scanner & Event-Wise Delegate Roster Portal -->
+    <section id="qr-scanner-tab" class="admin-tab-content space-y-8">
+      
+      <!-- Public QR Portal CMS Toggle Control Bar -->
+      <div class="bg-white p-6 rounded-3xl border border-gray-200 shadow-sm flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-xl bg-amber-100 text-amber-800 flex items-center justify-center text-xl">
+            <i class="ri-toggle-line"></i>
+          </div>
+          <div>
+            <h4 class="font-cinzel text-base font-bold text-gray-900">Public QR Pass Portal Status (ON / OFF)</h4>
+            <p class="text-xs text-gray-500">Enable or disable the public QR Pass lookup portal on events.html.</p>
+          </div>
+        </div>
+
+        <button id="toggle-public-qr-portal-btn" class="px-5 py-2.5 rounded-xl text-xs font-bold uppercase flex items-center gap-2 whitespace-nowrap shadow-sm transition-all">
+          <!-- Loaded dynamically via admin.js -->
+        </button>
+      </div>
+
+      <!-- QR Scanner & Pass Lookup Bar -->
+      <div class="bg-white p-6 sm:p-8 rounded-3xl border border-gray-200 shadow-sm">
+        <div class="flex items-center gap-3 mb-4">
+          <div class="w-12 h-12 rounded-2xl bg-emerald-100 text-emerald-800 flex items-center justify-center text-2xl">
+            <i class="ri-qr-scan-fill"></i>
+          </div>
+          <div>
+            <h3 class="font-cinzel text-xl font-bold text-gray-900">QR Code Event Check-In Desk</h3>
+            <p class="text-xs text-gray-500">Scan QR Code badge to verify physical arrival of registered school team and unlock device participant form.</p>
+          </div>
+        </div>
+
+        <div class="flex flex-col sm:flex-row gap-3">
+          <input id="qr-code-input" type="text" placeholder="Scan QR badge or enter Pass Code (e.g. COMMEX26-RC-847)..." class="flex-1 px-4 py-3 rounded-xl border border-gray-300 text-xs font-mono text-gray-900 focus:outline-none focus:border-maroon-900 bg-gray-50">
+          <button id="qr-search-btn" class="gold-glow-btn px-6 py-3 rounded-xl text-xs font-bold uppercase flex items-center justify-center gap-2 whitespace-nowrap">
+            <i class="ri-qr-code-line text-base"></i> Scan / Verify School QR
+          </button>
+        </div>
+      </div>
+
+      <!-- Scanned School Profile & Participant Entry Form Grid -->
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+        
+        <!-- Scanned School Info Container -->
+        <div id="scanned-school-profile">
+          <div class="bg-white p-8 rounded-3xl border border-gray-200 shadow-sm text-center py-12">
+            <i class="ri-qr-code-line text-5xl text-gray-300 block mb-3"></i>
+            <h4 class="font-cinzel text-base font-bold text-gray-700">No School QR Badge Scanned Yet</h4>
+            <p class="text-xs text-gray-500 mt-1 max-w-sm mx-auto">Scan QR badge or enter Pass Code above to confirm arrival and unlock participant submission form on your device.</p>
+          </div>
+        </div>
+
+        <!-- Device Participant Form Box (Locked until QR Scan) -->
+        <div id="participant-entry-form-box" class="bg-white p-6 sm:p-8 rounded-3xl border border-gray-200 shadow-sm relative hidden">
+          
+          <!-- Locked Overlay Warning -->
+          <div id="participant-form-lock-overlay" class="absolute inset-0 z-20 bg-white/95 backdrop-blur-sm rounded-3xl p-6 flex flex-col items-center justify-center text-center hidden">
+            <div class="w-12 h-12 rounded-full bg-amber-100 text-amber-800 flex items-center justify-center text-2xl mb-3">
+              <i class="ri-lock-2-line"></i>
+            </div>
+            <h4 class="font-cinzel text-lg font-bold text-maroon-900">Participant Form Locked</h4>
+            <p class="text-xs text-gray-600 max-w-xs mt-1 mb-4">Click <strong>"Confirm School Arrival & Unlock Device Form"</strong> on the left panel after scanning QR code to enable delegate entry.</p>
+          </div>
+
+          <div class="mb-6">
+            <span class="text-amber-800 text-[11px] font-bold uppercase tracking-wider block">Device Check-In Form</span>
+            <h3 class="font-cinzel text-xl font-bold text-maroon-900">Add Arriving Participant</h3>
+            <p class="text-xs text-gray-500 mt-1">School: <strong id="delegate-form-school-name" class="text-gray-900">Selected School</strong></p>
+          </div>
+
+          <form id="add-participant-delegate-form" class="space-y-4">
+            <div>
+              <label class="block text-xs font-bold text-gray-700 uppercase tracking-wider mb-1">Participant Full Name</label>
+              <input id="del-name" type="text" required placeholder="e.g. Sahan Wickramasinghe" class="w-full px-4 py-3 rounded-xl bg-gray-50 border border-gray-300 text-xs text-gray-900 focus:outline-none focus:border-maroon-900">
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label class="block text-xs font-bold text-gray-700 uppercase tracking-wider mb-1">Contact Phone</label>
+                <input id="del-phone" type="tel" required placeholder="+94 7X XXX XXXX" class="w-full px-4 py-3 rounded-xl bg-gray-50 border border-gray-300 text-xs text-gray-900 focus:outline-none focus:border-maroon-900">
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-gray-700 uppercase tracking-wider mb-1">Email Address</label>
+                <input id="del-email" type="email" required placeholder="participant@email.com" class="w-full px-4 py-3 rounded-xl bg-gray-50 border border-gray-300 text-xs text-gray-900 focus:outline-none focus:border-maroon-900">
+              </div>
+            </div>
+
+            <button id="submit-participant-btn" type="submit" class="gold-glow-btn w-full py-3.5 rounded-xl text-xs font-bold uppercase tracking-wider flex items-center justify-center gap-2">
+              <i class="ri-user-add-line"></i> Submit Participant Delegate
+            </button>
+          </form>
+        </div>
+
+      </div>
+
+      <!-- Approved Schools & Submitted Participants Roster Viewer (Event-Wise Filterable) -->
+      <div class="bg-white p-6 sm:p-8 rounded-3xl border border-gray-200 shadow-sm space-y-6">
+        
+        <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+          <div>
+            <h3 class="font-cinzel text-lg font-bold text-gray-900">Submitted Participant Delegates Roster</h3>
+            <p class="text-xs text-gray-500">Filter and view submitted student participant details by event.</p>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-3 w-full sm:w-auto">
+            <!-- Event Wise Filter Dropdown -->
+            <select id="filter-qr-event-roster" class="px-4 py-2.5 rounded-xl border border-amber-400 bg-amber-50/50 text-xs font-bold text-maroon-900 focus:outline-none focus:border-maroon-900 w-full sm:w-auto">
+              <option value="all">📌 All Events (View All Submitted Participants)</option>
+            </select>
+
+            <!-- Export Participants CSV -->
+            <button id="export-participants-csv-btn" class="px-5 py-2.5 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-bold uppercase flex items-center gap-2 whitespace-nowrap">
+              <i class="ri-file-user-line"></i> Export Participants CSV
+            </button>
+          </div>
+        </div>
+
+        <div id="admin-qr-roster-list" class="space-y-4">
+          <!-- Loaded via admin.js -->
+        </div>
+
+      </div>
+
+    </section>
+
+    <!-- TAB: Achievements & Wall of Fame CMS -->
+    <section id="achievements-cms-tab" class="admin-tab-content space-y-6 hidden">
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+        
+        <!-- Add Achievement Form -->
+        <div class="bg-white p-6 sm:p-8 rounded-3xl border border-gray-200 shadow-sm">
+          <div class="flex items-center gap-3 mb-6">
+            <div class="w-12 h-12 rounded-2xl bg-amber-100 text-amber-800 flex items-center justify-center text-2xl">
+              <i class="ri-trophy-line"></i>
+            </div>
+            <div>
+              <h3 class="font-cinzel text-xl font-bold text-maroon-900">Add National Achievement / Award</h3>
+              <p class="text-xs text-gray-500">Publish trophy achievements displayed on achievements.html.</p>
+            </div>
+          </div>
+
+          <form id="add-achievement-form" class="space-y-4">
+            <div>
+              <label class="block text-xs font-bold text-gray-700 uppercase tracking-wider mb-1">Achievement Title</label>
+              <input id="ach-title" type="text" required placeholder="e.g. CA Sri Lanka Inter-School Commerce Quiz Shield" class="w-full px-4 py-3 rounded-xl bg-gray-50 border border-gray-300 text-xs text-gray-900 focus:outline-none focus:border-maroon-900">
+            </div>
+
+            <div class="grid grid-cols-2 gap-4">
+              <div>
+                <label class="block text-xs font-bold text-gray-700 uppercase tracking-wider mb-1">Badge Tag / Year</label>
+                <input id="ach-badge" type="text" required placeholder="e.g. 🏆 2025 All-Island Winner" class="w-full px-4 py-3 rounded-xl bg-gray-50 border border-gray-300 text-xs text-gray-900 focus:outline-none focus:border-maroon-900">
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-gray-700 uppercase tracking-wider mb-1">Category Filter</label>
+                <select id="ach-category" required class="w-full px-4 py-3 rounded-xl bg-gray-50 border border-gray-300 text-xs text-gray-900 focus:outline-none focus:border-maroon-900">
+                  <option value="quiz">Commerce Quizzes</option>
+                  <option value="pitch">Business Pitches</option>
+                  <option value="academic">Academic Awards</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="space-y-2">
+              <label class="block text-xs font-bold text-gray-700 uppercase tracking-wider">Trophy / Event Photo (Upload File or Enter URL)</label>
+              <input id="ach-file-input" type="file" accept="image/*" class="w-full text-xs text-gray-700 file:mr-3 file:py-2 file:px-4 file:rounded-xl file:border-0 file:text-xs file:font-bold file:bg-maroon-900 file:text-white hover:file:bg-maroon-950 cursor-pointer border border-gray-300 rounded-xl bg-gray-50 p-1">
+              <input id="ach-image" type="text" placeholder="Or enter photo URL / path (e.g. images/trophy_showcase.jpg)..." class="w-full px-4 py-2.5 rounded-xl bg-gray-50 border border-gray-300 text-xs text-gray-900 focus:outline-none focus:border-maroon-900">
+              <div id="ach-image-preview" class="hidden flex items-center gap-2 pt-1">
+                <img class="w-16 h-10 rounded-lg object-cover border border-amber-400">
+                <span class="text-[11px] text-emerald-700 font-bold">✓ Trophy Photo Uploaded!</span>
+              </div>
+            </div>
+
+            <div>
+              <label class="block text-xs font-bold text-gray-700 uppercase tracking-wider mb-1">Short Achievement Summary</label>
+              <textarea id="ach-summary" rows="3" required placeholder="Brief description of the victory..." class="w-full px-4 py-3 rounded-xl bg-gray-50 border border-gray-300 text-xs text-gray-900 focus:outline-none focus:border-maroon-900"></textarea>
+            </div>
+
+            <div class="grid grid-cols-2 gap-4">
+              <div>
+                <label class="block text-xs font-bold text-gray-700 uppercase tracking-wider mb-1">Team / Awardee Info</label>
+                <input id="ach-team" type="text" placeholder="e.g. Team: Sethum B., Kaveesha P." class="w-full px-4 py-3 rounded-xl bg-gray-50 border border-gray-300 text-xs text-gray-900 focus:outline-none focus:border-maroon-900">
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-gray-700 uppercase tracking-wider mb-1">Venue / Institution</label>
+                <input id="ach-venue" type="text" placeholder="e.g. BMICH Colombo" class="w-full px-4 py-3 rounded-xl bg-gray-50 border border-gray-300 text-xs text-gray-900 focus:outline-none focus:border-maroon-900">
+              </div>
+            </div>
+
+            <button type="submit" class="gold-glow-btn w-full py-3.5 rounded-xl text-xs font-bold uppercase tracking-wider">
+              Publish Achievement Entry
+            </button>
+          </form>
+        </div>
+
+        <!-- Active Achievements List -->
+        <div class="bg-white p-6 sm:p-8 rounded-3xl border border-gray-200 shadow-sm">
+          <h3 class="font-cinzel text-xl font-bold text-gray-900 mb-4">Published Achievements Gallery</h3>
+          <div id="admin-achievements-list" class="space-y-4 max-h-[600px] overflow-y-auto pr-1">
+            <!-- Loaded via admin.js -->
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- TAB 2: Featured Live Countdown Banner CMS -->
+    <section id="countdown-cms-tab" class="admin-tab-content space-y-6 hidden">
+      <div class="bg-white p-8 rounded-3xl border border-gray-200 shadow-sm max-w-3xl">
+        <div class="flex items-center gap-3 mb-6">
+          <div class="w-12 h-12 rounded-2xl bg-amber-100 text-amber-800 flex items-center justify-center text-2xl">
+            <i class="ri-timer-flash-line"></i>
+          </div>
+          <div>
+            <h3 class="font-cinzel text-xl font-bold text-maroon-900">Home Page Featured Countdown CMS</h3>
+            <p class="text-xs text-gray-500">Configure which event is featured in the live days/hours/mins/secs countdown banner on the Home Page.</p>
+          </div>
+        </div>
+
+        <form id="edit-featured-banner-form" class="space-y-5">
+          <div>
+            <label class="block text-xs font-bold text-gray-700 uppercase tracking-wider mb-1">Select Event Preset (Optional)</label>
+            <select id="fb-preset-select" class="w-full px-4 py-3 rounded-xl bg-gray-50 border border-gray-300 text-xs text-gray-900 focus:outline-none focus:border-maroon-900">
+              <option value="">-- Choose from Published Events --</option>
+            </select>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label class="block text-xs font-bold text-gray-700 uppercase tracking-wider mb-1">Featured Event Title</label>
+              <input id="fb-input-title" type="text" required placeholder="e.g. COMMEX 2026 - National Commerce Day" class="w-full px-4 py-3 rounded-xl bg-gray-50 border border-gray-300 text-xs text-gray-900 focus:outline-none focus:border-maroon-900">
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-gray-700 uppercase tracking-wider mb-1">Badge Tag / Category (Editable)</label>
+              <input id="fb-input-badge" type="text" required placeholder="e.g. Flagship Event / Quiz Competition" class="w-full px-4 py-3 rounded-xl bg-gray-50 border border-gray-300 text-xs text-gray-900 focus:outline-none focus:border-maroon-900">
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label class="block text-xs font-bold text-gray-700 uppercase tracking-wider mb-1">Target Date & Time (Auto Countdown)</label>
+              <input id="fb-input-targetdate" type="datetime-local" required class="w-full px-4 py-3 rounded-xl bg-gray-50 border border-gray-300 text-xs text-gray-900 focus:outline-none focus:border-maroon-900">
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-gray-700 uppercase tracking-wider mb-1">Venue / Subtitle Line</label>
+              <input id="fb-input-subtitle" type="text" required placeholder="e.g. October 15, 2026 • Nelum Pokuna Theatre, Colombo" class="w-full px-4 py-3 rounded-xl bg-gray-50 border border-gray-300 text-xs text-gray-900 focus:outline-none focus:border-maroon-900">
+            </div>
+          <div class="space-y-2">
+            <label class="block text-xs font-bold text-gray-700 uppercase tracking-wider">Featured Event Cover Photo (Upload File or Enter URL)</label>
+            <input id="fb-file-input" type="file" accept="image/*" class="w-full text-xs text-gray-700 file:mr-3 file:py-2 file:px-4 file:rounded-xl file:border-0 file:text-xs file:font-bold file:bg-maroon-900 file:text-white hover:file:bg-maroon-950 cursor-pointer border border-gray-300 rounded-xl bg-gray-50 p-1">
+            <input id="fb-input-image" type="text" placeholder="Or enter photo URL / path (e.g. images/commerce_day_banner.jpg)..." class="w-full px-4 py-2.5 rounded-xl bg-gray-50 border border-gray-300 text-xs text-gray-900 focus:outline-none focus:border-maroon-900">
+            <div id="fb-image-preview" class="hidden flex items-center gap-2 pt-1">
+              <img class="w-16 h-10 rounded-lg object-cover border border-amber-400">
+              <span class="text-[11px] text-emerald-700 font-bold">✓ Featured Cover Photo Uploaded!</span>
+            </div>
+          </div>
+
+          <button type="submit" class="gold-glow-btn w-full py-4 rounded-xl text-xs font-bold uppercase tracking-wider flex items-center justify-center gap-2">
+            <i class="ri-refresh-line"></i> Update Live Countdown Banner & Event Showcase
+          </button>
+        </form>
+      </div>
+    </section>
+
+    <!-- TAB 3: Events Manager Content -->
+    <section id="events-tab" class="admin-tab-content space-y-6 hidden">
+      <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 bg-white p-6 rounded-2xl border border-gray-200 shadow-sm">
+        <div>
+          <h3 class="font-cinzel text-xl font-bold text-gray-900">Event Publisher & Manager</h3>
+          <p class="text-xs text-gray-500 mt-0.5">Publish new events or edit existing activities displayed across the website.</p>
+        </div>
+        <button data-modal-target="create-event-modal" class="gold-glow-btn px-6 py-3 rounded-xl text-xs font-bold uppercase flex items-center gap-2">
+          <i class="ri-add-circle-line text-base"></i> Add New Event
+        </button>
+      </div>
+
+      <div class="bg-white rounded-2xl border border-gray-200 shadow-sm overflow-hidden">
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse">
+            <thead>
+              <tr class="bg-gray-50 border-b border-gray-200 text-[11px] font-bold text-gray-500 uppercase tracking-wider">
+                <th class="px-6 py-4">Event Details</th>
+                <th class="px-6 py-4">Date</th>
+                <th class="px-6 py-4">Venue</th>
+                <th class="px-6 py-4">Status</th>
+                <th class="px-6 py-4 text-right">Actions</th>
+              </tr>
+            </thead>
+            <tbody id="admin-events-list">
+              <!-- Loaded via admin.js -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 4: School Registrations Content with Event Filter Dropdown -->
+    <section id="registrations-tab" class="admin-tab-content space-y-6 hidden">
+      <div class="flex flex-col lg:flex-row items-start lg:items-center justify-between gap-4 bg-white p-6 rounded-2xl border border-gray-200 shadow-sm">
+        <div>
+          <h3 class="font-cinzel text-xl font-bold text-gray-900">Event Team Registrations</h3>
+          <p class="text-xs text-gray-500 mt-0.5">View and export registered school teams by specific event.</p>
+        </div>
+        
+        <div class="flex flex-wrap items-center gap-3 w-full lg:w-auto">
+          <select id="filter-registration-event" class="px-4 py-2.5 rounded-xl border border-amber-400 bg-amber-50/50 text-xs font-bold text-maroon-900 focus:outline-none focus:border-maroon-900 w-full sm:w-auto">
+            <option value="all">📌 All Events</option>
+          </select>
+
+          <input id="search-registrations" type="text" placeholder="Search school name or leader..." class="px-4 py-2.5 rounded-xl border border-gray-300 text-xs text-gray-900 focus:outline-none focus:border-maroon-900 w-full sm:w-56">
+
+          <button id="export-csv-btn" class="px-5 py-2.5 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-bold uppercase flex items-center gap-2 whitespace-nowrap">
+            <i class="ri-file-excel-line"></i> Export Filtered CSV
+          </button>
+        </div>
+      </div>
+
+      <div class="bg-white rounded-2xl border border-gray-200 shadow-sm overflow-hidden">
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse">
+            <thead>
+              <tr class="bg-gray-50 border-b border-gray-200 text-[11px] font-bold text-gray-500 uppercase tracking-wider">
+                <th class="px-6 py-4">School & QR Pass</th>
+                <th class="px-6 py-4">Team Leader</th>
+                <th class="px-6 py-4">Contact Info</th>
+                <th class="px-6 py-4">Registered Event</th>
+                <th class="px-6 py-4">Status</th>
+                <th class="px-6 py-4 text-right">Actions</th>
+              </tr>
+            </thead>
+            <tbody id="admin-registrations-list">
+              <!-- Loaded via admin.js -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 5: Home Stats CMS -->
+    <section id="stats-cms-tab" class="admin-tab-content space-y-6 hidden">
+      <div class="bg-white p-8 rounded-3xl border border-gray-200 shadow-sm max-w-2xl">
+        <h3 class="font-cinzel text-xl font-bold text-maroon-900 mb-2">3-Core Home Page Stats CMS</h3>
+        <p class="text-xs text-gray-500 mb-6">Edit the numbers displayed on the Home Page stats section.</p>
+
+        <form id="edit-stats-form" class="space-y-4">
+          <div>
+            <label class="block text-xs font-bold text-gray-700 uppercase tracking-wider mb-1">1. Years of Excellence (e.g. 35)</label>
+            <input id="stat-input-years" type="number" required class="w-full px-4 py-3 rounded-xl bg-gray-50 border border-gray-300 text-xs text-gray-900 focus:outline-none focus:border-maroon-900">
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-gray-700 uppercase tracking-wider mb-1">2. Active Members & Alumni Count (e.g. 1500)</label>
+            <input id="stat-input-members" type="number" required class="w-full px-4 py-3 rounded-xl bg-gray-50 border border-gray-300 text-xs text-gray-900 focus:outline-none focus:border-maroon-900">
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-gray-700 uppercase tracking-wider mb-1">3. All-Island Trophies & Achievements (e.g. 28)</label>
+            <input id="stat-input-trophies" type="number" required class="w-full px-4 py-3 rounded-xl bg-gray-50 border border-gray-300 text-xs text-gray-900 focus:outline-none focus:border-maroon-900">
+          </div>
+          <button type="submit" class="gold-glow-btn w-full py-3.5 rounded-xl text-xs font-bold uppercase tracking-wider">
+            Save & Update Home Page Stats
+          </button>
+        </form>
+      </div>
+    </section>
+
+    <!-- TAB 6: Board Members CMS -->
+    <section id="board-cms-tab" class="admin-tab-content space-y-6 hidden">
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+        
+        <!-- Add Board Member Form -->
+        <div class="bg-white p-6 sm:p-8 rounded-3xl border border-gray-200 shadow-sm">
+          <h3 class="font-cinzel text-xl font-bold text-maroon-900 mb-2">Add Executive Committee Member</h3>
+          <p class="text-xs text-gray-500 mb-6">Manage executive members shown on the About Us page.</p>
+
+          <form id="add-board-form" class="space-y-4">
+            <div>
+              <label class="block text-xs font-bold text-gray-700 uppercase tracking-wider mb-1">Full Name</label>
+              <input id="board-name" type="text" required placeholder="e.g. Sethum Bandara" class="w-full px-4 py-3 rounded-xl bg-gray-50 border border-gray-300 text-xs text-gray-900 focus:outline-none focus:border-maroon-900">
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-gray-700 uppercase tracking-wider mb-1">Position / Role</label>
+              <input id="board-role" type="text" required placeholder="e.g. President / Secretary" class="w-full px-4 py-3 rounded-xl bg-gray-50 border border-gray-300 text-xs text-gray-900 focus:outline-none focus:border-maroon-900">
+            </div>
+            <div class="space-y-2">
+              <label class="block text-xs font-bold text-gray-700 uppercase tracking-wider">Member Photo (Upload File or Enter URL)</label>
+              <input id="board-file-input" type="file" accept="image/*" class="w-full text-xs text-gray-700 file:mr-3 file:py-2 file:px-4 file:rounded-xl file:border-0 file:text-xs file:font-bold file:bg-maroon-900 file:text-white hover:file:bg-maroon-950 cursor-pointer border border-gray-300 rounded-xl bg-gray-50 p-1">
+              <input id="board-image" type="text" placeholder="Or enter photo URL / path (e.g. images/ananda_crest.png)..." class="w-full px-4 py-2.5 rounded-xl bg-gray-50 border border-gray-300 text-xs text-gray-900 focus:outline-none focus:border-maroon-900">
+              <div id="board-image-preview" class="hidden flex items-center gap-2 pt-1">
+                <img class="w-10 h-10 rounded-full object-cover border border-amber-400">
+                <span class="text-[11px] text-emerald-700 font-bold">✓ Photo Selected & Ready!</span>
+              </div>
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-gray-700 uppercase tracking-wider mb-1">Bio / Responsibilities</label>
+              <textarea id="board-bio" rows="3" required placeholder="Short summary of role..." class="w-full px-4 py-3 rounded-xl bg-gray-50 border border-gray-300 text-xs text-gray-900 focus:outline-none focus:border-maroon-900"></textarea>
+            </div>
+            <button type="submit" class="gold-glow-btn w-full py-3.5 rounded-xl text-xs font-bold uppercase tracking-wider">
+              Add Board Member
+            </button>
+          </form>
+        </div>
+
+        <!-- Current Members List -->
+        <div class="bg-white p-6 sm:p-8 rounded-3xl border border-gray-200 shadow-sm">
+          <h3 class="font-cinzel text-xl font-bold text-gray-900 mb-4">Active Board Members</h3>
+          <div id="admin-board-list" class="space-y-3">
+            <!-- Loaded via admin.js -->
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- TAB: Global Sound FX CMS -->
+    <section id="sound-cms-tab" class="admin-tab-content space-y-6 hidden">
+      <div class="bg-white p-8 rounded-3xl border border-gray-200 shadow-sm max-w-2xl">
+        <div class="flex items-center gap-3 mb-6">
+          <div class="w-12 h-12 rounded-2xl bg-amber-100 text-amber-800 flex items-center justify-center text-2xl">
+            <i class="ri-volume-up-line"></i>
+          </div>
+          <div>
+            <h3 class="font-cinzel text-xl font-bold text-maroon-900">Global Master Sound FX Audio CMS</h3>
+            <p class="text-xs text-gray-500">Enable or disable interactive sound effects across the entire website for all users.</p>
+          </div>
+        </div>
+
+        <div class="p-6 rounded-2xl bg-gray-50 border border-gray-200 space-y-4">
+          <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+            <div>
+              <h4 class="font-cinzel text-base font-bold text-gray-900">Global Master Sound Switch</h4>
+              <p class="text-xs text-gray-600 mt-0.5 max-w-md">
+                When turned <strong>OFF</strong> by Admin, all Web Audio API interaction sounds (hover, click, modal, success chimes) are <strong>completely disabled site-wide for all visitors and users</strong>.
+              </p>
+            </div>
+            <button id="toggle-master-sound-cms-btn" class="px-5 py-3 rounded-xl text-xs font-bold uppercase flex items-center gap-2 whitespace-nowrap shadow-sm transition-all">
+              <!-- Loaded via admin.js -->
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- MODAL 1: Email Confirmation & Scannable QR Code Dispatch Modal -->
+  <div id="email-dispatch-modal" class="modal-overlay fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm">
+    <div class="modal-container bg-white max-w-xl w-full p-6 sm:p-8 rounded-3xl relative shadow-2xl max-h-[90vh] overflow-y-auto">
+      <button data-modal-close class="absolute top-5 right-5 w-8 h-8 rounded-full bg-gray-100 text-gray-700 flex items-center justify-center hover:bg-maroon-900 hover:text-white transition-colors">
+        <i class="ri-close-line text-lg"></i>
+      </button>
+
+      <div class="flex items-center gap-3 mb-6">
+        <div class="w-12 h-12 rounded-2xl bg-emerald-100 text-emerald-700 flex items-center justify-center text-2xl">
+          <i class="ri-mail-send-fill"></i>
+        </div>
+        <div>
+          <h3 class="font-cinzel text-xl font-bold text-gray-900">Approve & Dispatch QR Entry Pass</h3>
+          <p class="text-xs text-gray-500">Official invitation and scannable QR Code pass dispatch.</p>
+        </div>
+      </div>
+
+      <div class="bg-gray-50 p-5 rounded-2xl border border-gray-200 mb-6 flex flex-col sm:flex-row items-center gap-4 text-xs text-gray-700">
+        <img id="email-modal-qr-img" src="" alt="Scannable QR Pass" class="w-28 h-28 rounded-xl border-2 border-amber-400 p-1 bg-white shadow-md">
+        <div class="space-y-1.5 flex-1">
+          <div class="flex justify-between">
+            <span class="font-bold text-gray-500">Recipient:</span>
+            <span id="email-modal-recipient" class="font-bold text-maroon-900">Leader (email)</span>
+          </div>
+          <div class="flex justify-between">
+            <span class="font-bold text-gray-500">School Team:</span>
+            <span id="email-modal-school" class="font-bold text-gray-900">School Name</span>
+          </div>
+          <div class="flex justify-between">
+            <span class="font-bold text-gray-500">Official QR Pass Code:</span>
+            <span id="email-modal-code" class="font-mono font-bold text-emerald-700">COMMEX26-RC-847</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="mb-6">
+        <label class="block text-xs font-bold text-gray-700 uppercase tracking-wider mb-1">Email Body Content</label>
+        <textarea id="email-modal-body" rows="7" class="w-full px-4 py-3 rounded-xl bg-gray-50 border border-gray-300 text-xs text-gray-800 font-mono focus:outline-none"></textarea>
+      </div>
+
+      <div class="flex gap-4">
+        <button onclick="confirmSendApprovalEmail()" class="w-full py-3.5 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-bold uppercase tracking-wider flex items-center justify-center gap-2">
+          <i class="ri-send-plane-fill"></i> Confirm Approval & Dispatch Email
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL 2: Add New Event Modal -->
+  <div id="create-event-modal" class="modal-overlay fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm">
+    <div class="modal-container bg-white max-w-xl w-full p-6 sm:p-8 rounded-3xl relative shadow-2xl max-h-[90vh] overflow-y-auto">
+      <button data-modal-close class="absolute top-5 right-5 w-8 h-8 rounded-full bg-gray-100 text-gray-700 flex items-center justify-center hover:bg-red-100 hover:text-red-700 transition-colors">
+        <i class="ri-close-line text-lg"></i>
+      </button>
+
+      <div class="mb-6">
+        <h3 class="font-cinzel text-2xl font-bold text-maroon-900">Publish New Event</h3>
+        <p class="text-xs text-gray-500 mt-1">This event will instantly appear on the website and home page.</p>
+      </div>
+
+      <form id="add-event-form" class="space-y-4">
+        <div>
+          <label class="block text-xs font-bold text-gray-700 uppercase tracking-wider mb-1">Event Title</label>
+          <input id="evt-title" type="text" required placeholder="e.g. Sri Lanka Student Fintech Forum 2026" class="w-full px-4 py-3 rounded-xl bg-gray-50 border border-gray-300 text-xs text-gray-900 focus:outline-none focus:border-maroon-900">
+        </div>
+
+        <div class="grid grid-cols-2 gap-4">
+          <div>
+            <label class="block text-xs font-bold text-gray-700 uppercase tracking-wider mb-1">Display Date</label>
+            <input id="evt-date" type="text" required placeholder="e.g. November 20, 2026" class="w-full px-4 py-3 rounded-xl bg-gray-50 border border-gray-300 text-xs text-gray-900 focus:outline-none focus:border-maroon-900">
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-gray-700 uppercase tracking-wider mb-1">Countdown Target Date/Time</label>
+            <input id="evt-targetdate" type="datetime-local" required class="w-full px-4 py-3 rounded-xl bg-gray-50 border border-gray-300 text-xs text-gray-900 focus:outline-none focus:border-maroon-900">
+          </div>
+        </div>
+
+        <div class="grid grid-cols-2 gap-4">
+          <div>
+            <label class="block text-xs font-bold text-gray-700 uppercase tracking-wider mb-1">Category (Editable)</label>
+            <input id="evt-category" type="text" required placeholder="e.g. Flagship Convention / Quiz / Workshop" class="w-full px-4 py-3 rounded-xl bg-gray-50 border border-gray-300 text-xs text-gray-900 focus:outline-none focus:border-maroon-900">
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-gray-700 uppercase tracking-wider mb-1">Venue Location</label>
+            <input id="evt-venue" type="text" required placeholder="e.g. Ananda College Main Hall" class="w-full px-4 py-3 rounded-xl bg-gray-50 border border-gray-300 text-xs text-gray-900 focus:outline-none focus:border-maroon-900">
+          </div>
+        </div>
+
+        <div class="space-y-2">
+          <label class="block text-xs font-bold text-gray-700 uppercase tracking-wider">Cover Banner Photo (Upload File or Enter URL)</label>
+          <input id="evt-file-input" type="file" accept="image/*" class="w-full text-xs text-gray-700 file:mr-3 file:py-2 file:px-4 file:rounded-xl file:border-0 file:text-xs file:font-bold file:bg-maroon-900 file:text-white hover:file:bg-maroon-950 cursor-pointer border border-gray-300 rounded-xl bg-gray-50 p-1">
+          <input id="evt-image" type="text" placeholder="Or enter photo URL / path (e.g. images/commerce_day_banner.jpg)..." class="w-full px-4 py-2.5 rounded-xl bg-gray-50 border border-gray-300 text-xs text-gray-900 focus:outline-none focus:border-maroon-900">
+          <div id="evt-image-preview" class="hidden flex items-center gap-2 pt-1">
+            <img class="w-16 h-10 rounded-lg object-cover border border-amber-400">
+            <span class="text-[11px] text-emerald-700 font-bold">✓ Cover Banner Photo Uploaded!</span>
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold text-gray-700 uppercase tracking-wider mb-1">Event Summary / Description</label>
+          <textarea id="evt-desc" rows="3" required placeholder="Brief description..." class="w-full px-4 py-3 rounded-xl bg-gray-50 border border-gray-300 text-xs text-gray-900 focus:outline-none focus:border-maroon-900"></textarea>
+        </div>
+
+        <button type="submit" class="gold-glow-btn w-full py-3.5 rounded-xl text-xs font-bold uppercase tracking-wider mt-2">
+          Publish Event Now
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL 3: Master Edit Participant Delegate Modal -->
+  <div id="edit-participant-modal" class="modal-overlay fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm">
+    <div class="modal-container bg-white max-w-lg w-full p-6 sm:p-8 rounded-3xl relative shadow-2xl">
+      <button data-modal-close class="absolute top-5 right-5 w-8 h-8 rounded-full bg-gray-100 text-gray-700 flex items-center justify-center hover:bg-red-100 hover:text-red-700 transition-colors">
+        <i class="ri-close-line text-lg"></i>
+      </button>
+
+      <div class="flex items-center gap-3 mb-6">
+        <div class="w-12 h-12 rounded-2xl bg-amber-100 text-amber-800 flex items-center justify-center text-2xl">
+          <i class="ri-edit-circle-line"></i>
+        </div>
+        <div>
+          <h3 class="font-cinzel text-xl font-bold text-gray-900">Master Edit Participant Delegate</h3>
+          <p class="text-xs text-gray-500">Edit student delegate details for <span id="edit-del-school-title" class="font-bold text-maroon-900">Selected School</span></p>
+        </div>
+      </div>
+
+      <form id="edit-participant-form" class="space-y-4">
+        <input type="hidden" id="edit-del-school-id">
+        <input type="hidden" id="edit-del-id">
+
+        <div>
+          <label class="block text-xs font-bold text-gray-700 uppercase tracking-wider mb-1">Participant Full Name</label>
+          <input id="edit-del-name" type="text" required class="w-full px-4 py-3 rounded-xl bg-gray-50 border border-gray-300 text-xs text-gray-900 focus:outline-none focus:border-maroon-900">
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label class="block text-xs font-bold text-gray-700 uppercase tracking-wider mb-1">Contact Phone Number</label>
+            <input id="edit-del-phone" type="tel" required class="w-full px-4 py-3 rounded-xl bg-gray-50 border border-gray-300 text-xs text-gray-900 focus:outline-none focus:border-maroon-900">
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-gray-700 uppercase tracking-wider mb-1">Email Address</label>
+            <input id="edit-del-email" type="email" required class="w-full px-4 py-3 rounded-xl bg-gray-50 border border-gray-300 text-xs text-gray-900 focus:outline-none focus:border-maroon-900">
+          </div>
+        </div>
+
+        <button type="submit" class="gold-glow-btn w-full py-3.5 rounded-xl text-xs font-bold uppercase tracking-wider mt-2">
+          Save & Update Participant Details
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <footer class="bg-white border-t border-gray-200 py-6 text-center text-xs text-gray-500">
+    <div class="max-w-7xl mx-auto px-4">
+      Ananda College Commerce Society • Secretariat CMS Portal © 2026
+    </div>
+  </footer>
+
+  <script src="js/sound_fx.js"></script>
+  <script src="js/admin.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

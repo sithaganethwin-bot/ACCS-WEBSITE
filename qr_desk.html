@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>QR Gate Check-In & Participant Portal | ACCS Secretariat</title>
+  <meta name="robots" content="noindex, nofollow">
+  
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            maroon: { 800: '#800020', 900: '#6B001A', 950: '#4A0012' },
+            gold: { 400: '#E6C275', 500: '#C5A059', 600: '#D4AF37' }
+          }
+        }
+      }
+    }
+  </script>
+  <link href="https://cdn.jsdelivr.net/npm/remixicon@4.2.0/fonts/remixicon.css" rel="stylesheet"/>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body class="bg-[#F8F9FC] text-gray-900 min-h-screen flex flex-col selection:bg-amber-400 selection:text-maroon-950">
+
+  <!-- Header Bar -->
+  <header class="bg-white border-b border-gray-200 sticky top-0 z-30 shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex items-center justify-between">
+      
+      <div class="flex items-center gap-3">
+        <img src="images/ananda_crest.png" alt="Ananda Crest" class="w-10 h-10 object-contain">
+        <div>
+          <span class="font-cinzel text-base font-extrabold text-maroon-900 block leading-tight">ACCS GATE CHECK-IN DESK</span>
+          <span class="text-[11px] text-amber-700 font-bold uppercase tracking-wider block">QR Scanner & Participant Portal</span>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-3">
+        <a href="admin.html" class="text-xs font-bold text-gray-700 hover:text-maroon-900 px-3.5 py-2 rounded-xl bg-gray-100 hover:bg-gray-200 transition-colors flex items-center gap-1.5">
+          <i class="ri-settings-4-line"></i> Full Admin CMS
+        </a>
+        <a href="index.html" class="text-xs font-bold text-gray-700 hover:text-maroon-900 px-3.5 py-2 rounded-xl bg-gray-100 hover:bg-gray-200 transition-colors flex items-center gap-1.5">
+          <i class="ri-external-link-line"></i> Main Site
+        </a>
+      </div>
+
+    </div>
+  </header>
+
+  <!-- Main Content Area -->
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 flex-1 w-full space-y-8">
+
+    <!-- 1. Public QR Pass Portal ON / OFF Control Bar -->
+    <div class="bg-white p-6 rounded-3xl border border-gray-200 shadow-sm flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-xl bg-amber-100 text-amber-800 flex items-center justify-center text-xl">
+          <i class="ri-toggle-line"></i>
+        </div>
+        <div>
+          <h4 class="font-cinzel text-base font-bold text-gray-900">Public QR Pass Retrieval Portal Status (ON / OFF)</h4>
+          <p class="text-xs text-gray-500">Enable or disable public QR code pass lookup and participant portal options on events.html.</p>
+        </div>
+      </div>
+
+      <button id="toggle-public-qr-portal-btn" class="px-5 py-2.5 rounded-xl text-xs font-bold uppercase flex items-center gap-2 whitespace-nowrap shadow-sm transition-all">
+        <!-- Loaded dynamically via qr_desk.js -->
+      </button>
+    </div>
+
+    <!-- 2. QR Scanner & Pass Lookup Bar -->
+    <div class="bg-white p-6 sm:p-8 rounded-3xl border border-gray-200 shadow-sm">
+      <div class="flex items-center gap-3 mb-4">
+        <div class="w-12 h-12 rounded-2xl bg-emerald-100 text-emerald-800 flex items-center justify-center text-2xl">
+          <i class="ri-qr-scan-fill"></i>
+        </div>
+        <div>
+          <h3 class="font-cinzel text-xl font-bold text-gray-900">QR Code Event Check-In Desk</h3>
+          <p class="text-xs text-gray-500">Scan QR Code badge to verify physical arrival of registered school team and unlock device participant form.</p>
+        </div>
+      </div>
+
+      <div class="flex flex-col sm:flex-row gap-3">
+        <input id="qr-code-input" type="text" placeholder="Scan QR badge or enter Pass Code (e.g. COMMEX26-RC-847)..." class="flex-1 px-4 py-3 rounded-xl border border-gray-300 text-xs font-mono text-gray-900 focus:outline-none focus:border-maroon-900 bg-gray-50">
+        <button id="qr-search-btn" class="gold-glow-btn px-6 py-3 rounded-xl text-xs font-bold uppercase flex items-center justify-center gap-2 whitespace-nowrap">
+          <i class="ri-qr-code-line text-base"></i> Scan / Verify School QR
+        </button>
+      </div>
+    </div>
+
+    <!-- 3. Scanned School Profile & Participant Entry Form Grid -->
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+      
+      <!-- Scanned School Info Container -->
+      <div id="scanned-school-profile">
+        <div class="bg-white p-8 rounded-3xl border border-gray-200 shadow-sm text-center py-12">
+          <i class="ri-qr-code-line text-5xl text-gray-300 block mb-3"></i>
+          <h4 class="font-cinzel text-base font-bold text-gray-700">No School QR Badge Scanned Yet</h4>
+          <p class="text-xs text-gray-500 mt-1 max-w-sm mx-auto">Scan QR badge or enter Pass Code above to confirm arrival and unlock participant submission form on your device.</p>
+        </div>
+      </div>
+
+      <!-- Device Participant Form Box (Locked until QR Scan) -->
+      <div id="participant-entry-form-box" class="bg-white p-6 sm:p-8 rounded-3xl border border-gray-200 shadow-sm relative hidden">
+        
+        <!-- Locked Overlay Warning -->
+        <div id="participant-form-lock-overlay" class="absolute inset-0 z-20 bg-white/95 backdrop-blur-sm rounded-3xl p-6 flex flex-col items-center justify-center text-center hidden">
+          <div class="w-12 h-12 rounded-full bg-amber-100 text-amber-800 flex items-center justify-center text-2xl mb-3">
+            <i class="ri-lock-2-line"></i>
+          </div>
+          <h4 class="font-cinzel text-lg font-bold text-maroon-900">Participant Form Locked</h4>
+          <p class="text-xs text-gray-600 max-w-xs mt-1 mb-4">Click <strong>"Confirm School Arrival & Unlock Device Form"</strong> on the left panel after scanning QR code to enable delegate entry.</p>
+        </div>
+
+        <div class="mb-6">
+          <span class="text-amber-800 text-[11px] font-bold uppercase tracking-wider block">Device Check-In Form</span>
+          <h3 class="font-cinzel text-xl font-bold text-maroon-900">Add Arriving Participant</h3>
+          <p class="text-xs text-gray-500 mt-1">School: <strong id="delegate-form-school-name" class="text-gray-900">Selected School</strong></p>
+        </div>
+
+        <form id="add-participant-delegate-form" class="space-y-4">
+          <div>
+            <label class="block text-xs font-bold text-gray-700 uppercase tracking-wider mb-1">Participant Full Name</label>
+            <input id="del-name" type="text" required placeholder="e.g. Sahan Wickramasinghe" class="w-full px-4 py-3 rounded-xl bg-gray-50 border border-gray-300 text-xs text-gray-900 focus:outline-none focus:border-maroon-900">
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label class="block text-xs font-bold text-gray-700 uppercase tracking-wider mb-1">Contact Phone</label>
+              <input id="del-phone" type="tel" required placeholder="+94 7X XXX XXXX" class="w-full px-4 py-3 rounded-xl bg-gray-50 border border-gray-300 text-xs text-gray-900 focus:outline-none focus:border-maroon-900">
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-gray-700 uppercase tracking-wider mb-1">Email Address</label>
+              <input id="del-email" type="email" required placeholder="participant@email.com" class="w-full px-4 py-3 rounded-xl bg-gray-50 border border-gray-300 text-xs text-gray-900 focus:outline-none focus:border-maroon-900">
+            </div>
+          </div>
+
+          <button id="submit-participant-btn" type="submit" class="gold-glow-btn w-full py-3.5 rounded-xl text-xs font-bold uppercase tracking-wider flex items-center justify-center gap-2">
+            <i class="ri-user-add-line"></i> Submit Participant Delegate
+          </button>
+        </form>
+      </div>
+
+    </div>
+
+    <!-- 4. Approved Schools & Submitted Participants Roster Viewer (Event-Wise Filterable) -->
+    <div class="bg-white p-6 sm:p-8 rounded-3xl border border-gray-200 shadow-sm space-y-6">
+      
+      <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+        <div>
+          <h3 class="font-cinzel text-lg font-bold text-gray-900">Submitted Participant Delegates Roster</h3>
+          <p class="text-xs text-gray-500">Filter and view submitted student participant details by event.</p>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-3 w-full sm:w-auto">
+          <!-- Event Wise Filter Dropdown -->
+          <select id="filter-qr-event-roster" class="px-4 py-2.5 rounded-xl border border-amber-400 bg-amber-50/50 text-xs font-bold text-maroon-900 focus:outline-none focus:border-maroon-900 w-full sm:w-auto">
+            <option value="all">📌 All Events (View All Submitted Participants)</option>
+          </select>
+
+          <!-- Export Participants CSV -->
+          <button id="export-participants-csv-btn" class="px-5 py-2.5 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-bold uppercase flex items-center gap-2 whitespace-nowrap">
+            <i class="ri-file-user-line"></i> Export Participants CSV
+          </button>
+        </div>
+      </div>
+
+      <div id="admin-qr-roster-list" class="space-y-4">
+        <!-- Loaded via qr_desk.js -->
+      </div>
+
+    </div>
+
+  </main>
+
+  <footer class="bg-white border-t border-gray-200 py-6 text-center text-xs text-gray-500">
+    <div class="max-w-7xl mx-auto px-4">
+      Ananda College Commerce Society • QR Check-In Desk Portal © 2026
+    </div>
+  </footer>
+
+  <script src="js/sound_fx.js"></script>
+  <script src="js/qr_desk.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
